@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Безопасная стройка — анализ происшествий</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6f9;
+      color: #243247;
+    }
+    header {
+      background: #18324b;
+      color: white;
+      padding: 24px 18px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 28px; }
+    header p { margin: 0; color: #d7e4ef; }
+    nav {
+      background: #244763;
+      padding: 12px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    section {
+      background: white;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(20, 45, 70, 0.07);
+    }
+    h2 { margin-top: 0; color: #18324b; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: #edf4f8;
+      border-left: 5px solid #e6a23c;
+      padding: 16px;
+      border-radius: 8px;
+    }
+    .number { font-size: 30px; font-weight: bold; color: #18324b; }
+    .small { color: #657587; font-size: 13px; }
+    .bar-row { margin: 16px 0; }
+    .bar-label { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .bar-bg { background: #e7edf2; height: 14px; border-radius: 10px; overflow: hidden; }
+    .bar { background: #e6a23c; height: 100%; border-radius: 10px; }
+    form { display: grid; gap: 12px; }
+    label { font-weight: bold; font-size: 14px; }
+    input, select, textarea {
+      width: 100%; padding: 10px; margin-top: 5px;
+      border: 1px solid #cbd5df; border-radius: 7px; font: inherit;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    button {
+      background: #18324b; color: white; border: 0;
+      padding: 12px 18px; border-radius: 7px;
+      font-weight: bold; cursor: pointer;
+    }
+    button:hover { background: #2a526f; }
+    .message { color: #217346; font-weight: bold; }
+    .incident {
+      padding: 12px; border-bottom: 1px solid #e6edf2;
+    }
+    .incident:last-child { border-bottom: 0; }
+    .tips li { margin-bottom: 10px; }
+    footer { text-align: center; padding: 20px; color: #718096; font-size: 13px; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 23px; }
+      nav a { display: inline-block; margin: 6px; }
+      section { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Безопасная стройка</h1>
+    <p>Платформа сбора и анализа данных о происшествиях</p>
+  </header>
+
+  <nav>
+    <a href="#stats">Статистика</a>
+    <a href="#causes">Причины</a>
+    <a href="#add">Добавить случай</a>
+    <a href="#prevention">Профилактика</a>
+  </nav>
+
+  <main>
+    <section id="stats">
+      <h2>Общая статистика</h2>
+      <p class="small">Демонстрационные данные за выбранный период</p>
+      <div class="cards">
+        <div class="card">
+          <div class="number" id="total">24</div>
+          <div>Всего происшествий</div>
+        </div>
+        <div class="card">
+          <div class="number" id="minor">15</div>
+          <div>Лёгкие травмы</div>
+        </div>
+        <div class="card">
+          <div class="number" id="serious">7</div>
+          <div>Серьёзные травмы</div>
+        </div>
+        <div class="card">
+          <div class="number" id="other">2</div>
+          <div>Другие случаи</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="causes">
+      <h2>Частые причины происшествий</h2>
+      <div class="bar-row">
+        <div class="bar-label"><span>Нарушение правил безопасности</span><strong>40%</strong></div>
+        <div class="bar-bg"><div class="bar" style="width:40%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>Падение или скольжение</span><strong>30%</strong></div>
+        <div class="bar-bg"><div class="bar" style="width:30%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>Неисправность оборудования</span><strong>20%</strong></div>
+        <div class="bar-bg"><div class="bar" style="width:20%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>Другие причины</span><strong>10%</strong></div>
+        <div class="bar-bg"><div class="bar" style="width:10%"></div></div>
+      </div>
+      <p class="small">Проценты приведены для примера и не являются официальной статистикой.</p>
+    </section>
+
+    <section id="add">
+      <h2>Добавить происшествие</h2>
+      <form id="incidentForm">
+        <label>Дата
+          <input type="date" id="date" required>
+        </label>
+        <label>Тип происшествия
+          <select id="type" required>
+            <option value="">Выберите тип</option>
+            <option>Падение или скольжение</option>
+            <option>Нарушение правил безопасности</option>
+            <option>Неисправность оборудования</option>
+            <option>Другое</option>
+          </select>
+        </label>
+        <label>Тяжесть случая
+          <select id="severity" required>
+            <option value="">Выберите вариант</option>
+            <option>Лёгкая травма</option>
+            <option>Серьёзная травма</option>
+            <option>Без травм</option>
+          </select>
+        </label>
+        <label>Краткое описание
+          <textarea id="description" placeholder="Например: обнаружена небезопасная ситуация..." required></textarea>
+        </label>
+        <button type="submit">Добавить в список</button>
+        <div class="message" id="message"></div>
+      </form>
+    </section>
+
+    <section>
+      <h2>Список происшествий</h2>
+      <div id="incidentList">
+        <div class="incident"><strong>12.11.2026</strong> — Падение или скольжение <span class="small">(пример)</span></div>
+        <div class="incident"><strong>18.11.2026</strong> — Неисправность оборудования <span class="small">(пример)</span></div>
+      </div>
+    </section>
+
+    <section id="prevention">
+      <h2>Профилактические меры</h2>
+      <ul class="tips">
+        <li>Проводить инструктаж перед началом работ.</li>
+        <li>Проверять исправность инструментов и оборудования.</li>
+        <li>Использовать каски, защитную обувь и другие средства защиты.</li>
+        <li>Поддерживать порядок на рабочем месте.</li>
+        <li>Анализировать происшествия и устранять повторяющиеся причины.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Учебный проект. Данные на сайте являются демонстрационными.
+  </footer>
+
+  <script>
+    const form = document.getElementById("incidentForm");
+    const list = document.getElementById("incidentList");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const date = document.getElementById("date").value;
+      const type = document.getElementById("type").value;
+      const severity = document.getElementById("severity").value;
+      const description = document.getElementById("description").value;
+
+      const item = document.createElement("div");
+      item.className = "incident";
+
+      const title = document.createElement("strong");
+      title.textContent = date;
+      item.appendChild(title);
+      item.appendChild(document.createTextNode(" — " + type + " (" + severity + ")"));
+
+      const details = document.createElement("p");
+      details.textContent = description;
+      item.appendChild(details);
+
+      list.prepend(item);
+      message.textContent = "Происшествие добавлено в список.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
